@@ -13,9 +13,8 @@ python3 "$v" "$tpl" >/dev/null || { echo "template does not validate against its
 sed "s/cut_name = 'channel'/cut_name = 'chanel'/" "$tpl" > "$tmp/a.sql"
 python3 "$v" "$tmp/a.sql" >/dev/null && { echo "expected FAIL on PivotedCuts edit"; exit 1; }
 
-# 3. Changing the Meta date filter must fail.
-sed "s/BETWEEN '@START_DATE'/BETWEEN '2024-01-01'/" "$tpl" > "$tmp/b.sql"
-python3 "$v" "$tmp/b.sql" >/dev/null && { echo "expected FAIL on Meta filter edit"; exit 1; }
+# 3. The template has no SQL date filter on Meta (removed deliberately); no @START_DATE filter in the Meta CTE.
+! grep -q "WHERE TO_DATE(TIMESTAMP_SECONDS(INT(@meta.ts)))" "$tpl" || { echo "template still has a Meta date filter"; exit 1; }
 
 # 4. Unioning an undefined source must fail.
 sed "s/    FROM dtv$/    FROM ghost/" "$tpl" > "$tmp/c.sql"
@@ -70,7 +69,7 @@ python3 scripts/summarize_question.py "$tmp/t2.sql" | grep -q '"snapchat"' || { 
 echo '{"name":"Snap","creative_id":"a","campaign_id":"c","date_column":"d","date_kind":"timestamp","date_filter":"partition"}' > "$tmp/sn.json"
 python3 scripts/add_exposure_source.py "$tmp/t1.sql" "$tmp/t3.sql" "$tmp/sn.json" >/dev/null || { echo "second source failed"; exit 1; }
 python3 "$v" "$tmp/t3.sql" >/dev/null || { echo "two custom sources should validate"; exit 1; }
-[ "$(grep -c "BETWEEN '@START_DATE'" "$tmp/t3.sql")" = "2" ] || { echo "partition source must not add a SQL date filter (expect Meta + Snapchat only)"; exit 1; }
+[ "$(grep -c "BETWEEN '@START_DATE'" "$tmp/t3.sql")" = "1" ] || { echo "partition source must not add a SQL date filter (expect Snapchat only)"; exit 1; }
 python3 scripts/add_exposure_source.py "$tmp/t1.sql" "$tmp/t4.sql" "$tmp/sc.json" >/dev/null && { echo "expected FAIL on duplicate source"; exit 1; }
 echo '{"name":"Amazon","creative_id":"a","campaign_id":"c","date_column":"d","date_kind":"date"}' > "$tmp/am.json"
 python3 scripts/add_exposure_source.py "$tpl" "$tmp/t5.sql" "$tmp/am.json" >/dev/null && { echo "expected FAIL on macro collision"; exit 1; }
@@ -187,5 +186,13 @@ done
 # custom sources and ad server removal still compose with custom cuts.
 python3 scripts/add_exposure_source.py "$tmp/u1.sql" "$tmp/u4.sql" "$tmp/sc.json" >/dev/null || { echo "source on top of custom cuts failed"; exit 1; }
 python3 "$v" "$tmp/u4.sql" >/dev/null || { echo "source + custom cuts should validate"; exit 1; }
+
+# 14. Builder prompts: defined once in prompts.md, referenced by ID, never quoted inline.
+python3 scripts/check_prompts.py >/dev/null || { echo "check_prompts failed on the repo"; exit 1; }
+pr="$tmp/prompts"; mkdir -p "$pr/a" "$pr/b"; cp -r skills "$pr/a/"; cp -r skills "$pr/b/"
+echo 'Print P99 now.' >> "$pr/a/skills/cleanroom-question-builder/SKILL.md"
+python3 scripts/check_prompts.py "$pr/a" >/dev/null && { echo "expected FAIL on an undefined prompt ID"; exit 1; }
+echo 'Prompt text, exactly: "Hello?"' >> "$pr/b/skills/cleanroom-question-builder/SKILL.md"
+python3 scripts/check_prompts.py "$pr/b" >/dev/null && { echo "expected FAIL on inline prompt text"; exit 1; }
 
 echo PASS

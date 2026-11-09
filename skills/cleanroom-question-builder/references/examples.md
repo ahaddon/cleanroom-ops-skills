@@ -21,7 +21,7 @@ Not in the SQL: the report date range (passed as run parameters) and the dataset
 ## Example 2: Amazon and Meta only
 
 Spec: `exposure_sources = ["amazon", "meta"]`, `digital_mapping` not asked (no `digital_pixel`).
-Expected edits: delete the `snowplow` and `dtv` CTEs and their two `UNION ALL` branches; keep `amazon`, `meta` and `unioned_exposures` (two branches) unchanged; the cuts come only from `scripts/build_vma_cuts.py` (default spec: all six standard cuts).
+Expected edits: delete the `snowplow` and `dtv` CTEs and their two `UNION ALL` branches; keep `amazon`, `meta` and `unioned_exposures` (two branches) unchanged; the cuts come only from `scripts/build_vma_cuts.py` (no optional standard cuts unless the user selects them; channel, property and publisher are always included).
 Validator: PASS. Bind only the macros left in the SQL.
 
 ## Example 3: failure the validator must catch

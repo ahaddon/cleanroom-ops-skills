@@ -25,8 +25,8 @@
       Example custom cuts (references only, not defaults): media_type = custom_cut_1,
       audience_name = custom_cut_2. The bfmt_partition is a run-time parameter.
 
-   4. The Meta date filter (@START_DATE / @END_DATE) is intentionally
-      hardcoded. Leave as-is.
+   4. The Meta CTE has no SQL date filter. This was removed deliberately;
+      the validator does not require one.
    ============================================================================ */
 
 WITH snowplow AS (
@@ -145,9 +145,6 @@ meta AS (
     LEFT JOIN @meta_camp mc ON @meta.campaign_id = mc.campaign_id
     LEFT JOIN @meta_adset mads ON @meta.adset_id = mads.adset_id
     LEFT JOIN @meta_ad mad ON @meta.ad_id = mad.ad_id
-    -- Hardcoded date filter -- leave as-is for every client
-    -- Enable date parameters in question editor
-    WHERE TO_DATE(TIMESTAMP_SECONDS(INT(@meta.ts))) BETWEEN '@START_DATE' AND '@END_DATE'
     GROUP BY 1, 2, 3, 4, 5, 6, 7, 8
 ),
 

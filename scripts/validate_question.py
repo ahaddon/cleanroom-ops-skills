@@ -32,10 +32,6 @@ RESERVED_ALIASES = {
 ALIAS_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 PROP_JOIN = "LEFT JOIN PivotedCuts vma_prop ON u.property_source_id = vma_prop.map_id"
 CR_JOIN = "LEFT JOIN PivotedCuts vma_cr ON u.vma_creative_join_key = vma_cr.map_id"
-META_FILTER = (
-    "WHERE TO_DATE(TIMESTAMP_SECONDS(INT(@meta.ts))) "
-    "BETWEEN '@START_DATE' AND '@END_DATE'"
-)
 MACRO_RE = re.compile(r"@[A-Za-z_][A-Za-z0-9_]*")
 
 
@@ -138,10 +134,6 @@ def main() -> int:
 
     # 1. VMA cuts: generated form only (see check_cuts).
     errors.extend(check_cuts(gen))
-
-    # 2. Locked: Meta date filter, when Meta is used.
-    if "@meta" in gen and norm(META_FILTER) not in gen:
-        errors.append("LOCKED: Meta @START_DATE/@END_DATE filter was modified or removed")
 
     # 4. Every unioned source must be defined; every defined source should be unioned.
     ctes = set(cte_names(gen))

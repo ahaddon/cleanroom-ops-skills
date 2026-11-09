@@ -5,7 +5,7 @@ Usage: scripts/build_vma_cuts.py <in.sql> <out.sql> <cuts.json>
 
 cuts.json:
 {
-  "standard": ["campaign", "creative"],        # optional standard cuts: campaign, subbrand, creative
+  "standard": [],                              # optional standard cuts (none by default): campaign, subbrand, creative
   "levels":   {"creative": "creative"},        # optional per-cut join level: property (default) | creative
   "custom": [                                   # up to 7, named by the user
     {"name": "media_type", "slot": 1, "level": "property"}

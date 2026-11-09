@@ -31,7 +31,7 @@ Upper case. The run read-back shows `START_DATE` / `END_DATE`.
 | `vma` | `vma.bfmt_partition` | the user's whole number, as a string (for example `"141"`) | asked at every run (`vma_bfmt_partition` in `run-inputs.md`), never saved or defaulted; needed whenever the `vma` dataset is bound |
 | a custom source (`question_spec.json` -> `custom_sources`) with `date_filter: partition` | `<macro>.<date_column>_start` / `_end` | `YYYY-MM-DD` for DATE, `YYYY-MM-DD 00:00:00` / `23:59:59` for TIMESTAMP (unconfirmed) | dates: every run; any non-date partition field is asked once and saved in `run-configs/` |
 | a custom source with `date_filter: sql` | none | filtered in the SQL by `@START_DATE` / `@END_DATE` | the question's Date Parameters toggle supplies them |
-| `meta`, `dtv` | not yet confirmed | | Meta is filtered in the SQL by `@START_DATE` / `@END_DATE`; read a UI run's Partition Parameters before adding keys |
+| `meta`, `dtv` | not yet confirmed | | Meta has no SQL date filter (removed deliberately); read a UI run's Partition Parameters before adding keys |
 
 Amazon timestamps must be `YYYY-MM-DD HH:MM:SS`. The UI's display format `2026-09-01, 12:00:00 AM` is rejected by the API ("unable to parse date"). The API validates formats before creating the run, so a bad format fails instantly and costs nothing.
 

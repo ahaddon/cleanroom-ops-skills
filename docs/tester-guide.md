@@ -83,7 +83,7 @@ Only partition values are stored there. Never add dates, results or credentials.
 Report any of these immediately:
 - Claude creates, runs or sends something before you answered yes.
 - Claude asks you for an ID it should look up itself (organization ID, dataset ID).
-- Claude edits the locked parts of the SQL (the value-mapping block or the Meta date filter).
+- Claude edits the locked parts of the SQL (the value-mapping block or the cut columns).
 - Claude invites someone or changes a clean room without a plan and confirmation (setup skill).
 - A step is skipped or the flow order differs from this guide.
 
