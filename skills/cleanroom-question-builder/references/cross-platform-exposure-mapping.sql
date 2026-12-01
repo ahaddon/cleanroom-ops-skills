@@ -132,7 +132,7 @@ meta AS (
     SELECT
         'meta_direct' AS exposure_source,
         @meta.ad_id AS creative_source_id,
-        @meta.placement_type AS property_source_id,
+        @meta.adset_id AS property_source_id,
         'meta' AS publisher_id,
         @meta.campaign_id AS campaign_id,
         mad.ad_name AS creative_name,
