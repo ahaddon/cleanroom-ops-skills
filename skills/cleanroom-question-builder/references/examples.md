@@ -52,7 +52,7 @@ Default four sources (the template, comments stripped), datasets chosen. The tab
 | vma (VMA mapping) | PROD Value Mapping ... | <full dataset id> | - | - |
 | amazon | <dataset name> | <full dataset id> | @amazon.ad_id | @amazon.ad_id |
 | dtv | <dataset name> | <full dataset id> | @dtv.PUBLISHER | @dtv.PUBLISHER |
-| meta | <dataset name> | <full dataset id> | @meta.ad_id | @meta.placement_type |
+| meta | <dataset name> | <full dataset id> | @meta.ad_id | @meta.adset_id |
 | meta_camp / meta_adset / meta_ad | <dataset name> | <full dataset id> | - | - |
 
 Keys come from `scripts/summarize_question.py`. With `uber` or `digital_mapping` selected, their keys show the mapped dataset column (for example `ad_id (mapped)`).
